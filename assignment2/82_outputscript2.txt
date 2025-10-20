@@ -1,0 +1,544 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+--------------
+SELECT * FROM customer
+--------------
+
++-------+-----------+------------+-------------+-------------+---------+
+| cusID | firstname | lastname   | city        | phonenumber | agentID |
++-------+-----------+------------+-------------+-------------+---------+
+| 10    | Barney    | Rubble     | Bedrock     | 5197771234  | 11      |
+| 12    | Monty     | Burns      | Springfield | 5197890000  | 99      |
+| 13    | Super     | Man        | Kypto       | 4168881234  | 33      |
+| 14    | Peter     | Griffens   | Providence  | 9059874567  | 99      |
+| 15    | Fred      | Flintstone | Bedrock     | 5187772345  | 11      |
+| 21    | Homer     | Simpson    | Springfield | 9056868956  | 99      |
+| 31    | Sideshow  | Bob        | Springfield | 5196865555  | 66      |
++-------+-----------+------------+-------------+-------------+---------+
+7 rows in set (0.00 sec)
+
+--------------
+UPDATE customer SET firstname = 'Wonder', lastname = 'Woman' WHERE firstname = 'Super' AND lastname = 'Man'
+--------------
+
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+--------------
+SELECT * FROM purchases
+--------------
+
++-------+--------+----------+
+| cusID | prodID | quantity |
++-------+--------+----------+
+| 14    | 66     |       19 |
+| 15    | 66     |        2 |
+| 15    | 78     |        2 |
+| 21    | 12     |       14 |
+| 21    | 66     |       10 |
+| 21    | 99     |       20 |
+| 31    | 12     |        2 |
+| 31    | 66     |        2 |
+| 31    | 78     |        4 |
+| 31    | 99     |        1 |
++-------+--------+----------+
+10 rows in set (0.00 sec)
+
+--------------
+UPDATE purchases SET quantity = 5 WHERE cusID = (SELECT cusID FROM customer WHERE firstname = 'Sideshow')
+--------------
+
+Query OK, 4 rows affected (0.01 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+--------------
+UPDATE customer SET city = 'Boston' WHERE agentID = (SELECT agentID FROM agent WHERE firstname = 'Regis')
+--------------
+
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+--------------
+SELECT * FROM customer
+--------------
+
++-------+-----------+------------+-------------+-------------+---------+
+| cusID | firstname | lastname   | city        | phonenumber | agentID |
++-------+-----------+------------+-------------+-------------+---------+
+| 10    | Barney    | Rubble     | Boston      | 5197771234  | 11      |
+| 12    | Monty     | Burns      | Springfield | 5197890000  | 99      |
+| 13    | Wonder    | Woman      | Kypto       | 4168881234  | 33      |
+| 14    | Peter     | Griffens   | Providence  | 9059874567  | 99      |
+| 15    | Fred      | Flintstone | Boston      | 5187772345  | 11      |
+| 21    | Homer     | Simpson    | Springfield | 9056868956  | 99      |
+| 31    | Sideshow  | Bob        | Springfield | 5196865555  | 66      |
++-------+-----------+------------+-------------+-------------+---------+
+7 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM purchases
+--------------
+
++-------+--------+----------+
+| cusID | prodID | quantity |
++-------+--------+----------+
+| 14    | 66     |       19 |
+| 15    | 66     |        2 |
+| 15    | 78     |        2 |
+| 21    | 12     |       14 |
+| 21    | 66     |       10 |
+| 21    | 99     |       20 |
+| 31    | 12     |        5 |
+| 31    | 66     |        5 |
+| 31    | 78     |        5 |
+| 31    | 99     |        5 |
++-------+--------+----------+
+10 rows in set (0.00 sec)
+
+--------------
+INSERT INTO agent VALUES ('20', 'Nick', 'Wilde', 'Zootopia', '10')
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+INSERT INTO product VALUES ('20', 'RAcket', '10.00', '50')
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+INSERT INTO customer VALUES ('18', 'Judy', 'Hopps', 'Zootopia', '1111111111', '20')
+--------------
+
+Query OK, 1 row affected (0.01 sec)
+
+--------------
+INSERT INTO purchases VALUES ('18', '20', '10')
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+SELECT * FROM agent
+--------------
+
++---------+-----------+-----------+-------------+------------+
+| agentID | firstname | lastname  | city        | commission |
++---------+-----------+-----------+-------------+------------+
+| 11      | Regis     | Philbin   | Boston      |         33 |
+| 12      | Rosie     | Cox       | Ottawa      |         50 |
+| 19      | Laura     | Reid      | Londons     |         20 |
+| 20      | Nick      | Wilde     | Zootopia    |         10 |
+| 22      | Courtney  | Cox       | Springfield |         25 |
+| 33      | David     | Letterman | Bedrock     |        100 |
+| 66      | Rosie     | ODonnell  | New York    |        100 |
+| 99      | Hugh      | Grant     | Springfield |         16 |
++---------+-----------+-----------+-------------+------------+
+8 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM product
+--------------
+
++--------+----------------------+--------+----------------+
+| prodID | description          | cost   | quantityonhand |
++--------+----------------------+--------+----------------+
+| 11     | Bike                 | 150.00 |            200 |
+| 12     | Socks                |   2.00 |            100 |
+| 20     | RAcket               |  10.00 |             50 |
+| 44     | Kids pads for wrists |   9.99 |            100 |
+| 51     | Hockey Stick         |  22.00 |            100 |
+| 66     | Elbow pads           |  14.25 |            120 |
+| 78     | Knee Pads            |  12.15 |             70 |
+| 88     | Roller Blades        |  75.00 |             89 |
+| 99     | Helmet               |  29.00 |             30 |
++--------+----------------------+--------+----------------+
+9 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM customer
+--------------
+
++-------+-----------+------------+-------------+-------------+---------+
+| cusID | firstname | lastname   | city        | phonenumber | agentID |
++-------+-----------+------------+-------------+-------------+---------+
+| 10    | Barney    | Rubble     | Boston      | 5197771234  | 11      |
+| 12    | Monty     | Burns      | Springfield | 5197890000  | 99      |
+| 13    | Wonder    | Woman      | Kypto       | 4168881234  | 33      |
+| 14    | Peter     | Griffens   | Providence  | 9059874567  | 99      |
+| 15    | Fred      | Flintstone | Boston      | 5187772345  | 11      |
+| 18    | Judy      | Hopps      | Zootopia    | 1111111111  | 20      |
+| 21    | Homer     | Simpson    | Springfield | 9056868956  | 99      |
+| 31    | Sideshow  | Bob        | Springfield | 5196865555  | 66      |
++-------+-----------+------------+-------------+-------------+---------+
+8 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM purchases
+--------------
+
++-------+--------+----------+
+| cusID | prodID | quantity |
++-------+--------+----------+
+| 14    | 66     |       19 |
+| 15    | 66     |        2 |
+| 15    | 78     |        2 |
+| 18    | 20     |       10 |
+| 21    | 12     |       14 |
+| 21    | 66     |       10 |
+| 21    | 99     |       20 |
+| 31    | 12     |        5 |
+| 31    | 66     |        5 |
+| 31    | 78     |        5 |
+| 31    | 99     |        5 |
++-------+--------+----------+
+11 rows in set (0.00 sec)
+
+--------------
+SELECT description FROM product
+--------------
+
++----------------------+
+| description          |
++----------------------+
+| Bike                 |
+| Socks                |
+| RAcket               |
+| Kids pads for wrists |
+| Hockey Stick         |
+| Elbow pads           |
+| Knee Pads            |
+| Roller Blades        |
+| Helmet               |
++----------------------+
+9 rows in set (0.00 sec)
+
+--------------
+SELECT DISTINCT city FROM customer
+--------------
+
++-------------+
+| city        |
++-------------+
+| Boston      |
+| Springfield |
+| Kypto       |
+| Providence  |
+| Zootopia    |
++-------------+
+5 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM agent ORDER BY city ASC
+--------------
+
++---------+-----------+-----------+-------------+------------+
+| agentID | firstname | lastname  | city        | commission |
++---------+-----------+-----------+-------------+------------+
+| 33      | David     | Letterman | Bedrock     |        100 |
+| 11      | Regis     | Philbin   | Boston      |         33 |
+| 19      | Laura     | Reid      | Londons     |         20 |
+| 66      | Rosie     | ODonnell  | New York    |        100 |
+| 12      | Rosie     | Cox       | Ottawa      |         50 |
+| 22      | Courtney  | Cox       | Springfield |         25 |
+| 99      | Hugh      | Grant     | Springfield |         16 |
+| 20      | Nick      | Wilde     | Zootopia    |         10 |
++---------+-----------+-----------+-------------+------------+
+8 rows in set (0.00 sec)
+
+--------------
+SELECT firstname, lastname FROM customer WHERE city = 'Springfield'
+--------------
+
++-----------+----------+
+| firstname | lastname |
++-----------+----------+
+| Monty     | Burns    |
+| Homer     | Simpson  |
+| Sideshow  | Bob      |
++-----------+----------+
+3 rows in set (0.00 sec)
+
+--------------
+SELECT lastname FROM customer WHERE agentID = (SELECT agentID FROM agent WHERE firstname = 'Hugh')
+--------------
+
++----------+
+| lastname |
++----------+
+| Burns    |
+| Griffens |
+| Simpson  |
++----------+
+3 rows in set (0.00 sec)
+
+--------------
+SELECT description FROM product WHERE description LIKE '%pad%'
+--------------
+
++----------------------+
+| description          |
++----------------------+
+| Kids pads for wrists |
+| Elbow pads           |
+| Knee Pads            |
++----------------------+
+3 rows in set (0.00 sec)
+
+--------------
+SELECT customer.firstname, customer.lastname, product.description, purchases.quantity FROM customer JOIN purchases ON customer.cusID = purchases.cusID JOIN product ON purchases.prodID = product.prodID
+--------------
+
++-----------+------------+-------------+----------+
+| firstname | lastname   | description | quantity |
++-----------+------------+-------------+----------+
+| Peter     | Griffens   | Elbow pads  |       19 |
+| Fred      | Flintstone | Elbow pads  |        2 |
+| Fred      | Flintstone | Knee Pads   |        2 |
+| Judy      | Hopps      | RAcket      |       10 |
+| Homer     | Simpson    | Socks       |       14 |
+| Homer     | Simpson    | Elbow pads  |       10 |
+| Homer     | Simpson    | Helmet      |       20 |
+| Sideshow  | Bob        | Socks       |        5 |
+| Sideshow  | Bob        | Elbow pads  |        5 |
+| Sideshow  | Bob        | Knee Pads   |        5 |
+| Sideshow  | Bob        | Helmet      |        5 |
++-----------+------------+-------------+----------+
+11 rows in set (0.00 sec)
+
+--------------
+SELECT SUM(quantity) AS "Homer's Total Purchases" 
+FROM purchases WHERE cusID = (SELECT cusID FROM customer WHERE firstname = 'Homer')
+--------------
+
++-------------------------+
+| Homer's Total Purchases |
++-------------------------+
+|                      44 |
++-------------------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT customer.firstname, customer.lastname, SUM(purchases.quantity) AS totalPurchase FROM customer
+JOIN purchases ON customer.cusID = purchases.cusID GROUP BY customer.cusID, customer.firstname, customer.lastname
+--------------
+
++-----------+------------+---------------+
+| firstname | lastname   | totalPurchase |
++-----------+------------+---------------+
+| Peter     | Griffens   |            19 |
+| Fred      | Flintstone |             4 |
+| Judy      | Hopps      |            10 |
+| Homer     | Simpson    |            44 |
+| Sideshow  | Bob        |            20 |
++-----------+------------+---------------+
+5 rows in set (0.00 sec)
+
+--------------
+SELECT prodID, description, quantityonhand FROM product WHERE prodID NOT IN (SELECT DISTINCT prodID FROM purchases)
+--------------
+
++--------+----------------------+----------------+
+| prodID | description          | quantityonhand |
++--------+----------------------+----------------+
+| 11     | Bike                 |            200 |
+| 44     | Kids pads for wrists |            100 |
+| 51     | Hockey Stick         |            100 |
+| 88     | Roller Blades        |             89 |
++--------+----------------------+----------------+
+4 rows in set (0.00 sec)
+
+--------------
+SELECT agent.firstname AS agentFirstname, agent.lastname AS agentLastname, customer.firstname AS customerFirstname, customer.lastname AS customerLastname, agent.city AS sameCity
+FROM agent JOIN customer ON agent.agentID = customer.agentID WHERE agent.city = customer.city
+--------------
+
++----------------+---------------+-------------------+------------------+-------------+
+| agentFirstname | agentLastname | customerFirstname | customerLastname | sameCity    |
++----------------+---------------+-------------------+------------------+-------------+
+| Regis          | Philbin       | Barney            | Rubble           | Boston      |
+| Hugh           | Grant         | Monty             | Burns            | Springfield |
+| Regis          | Philbin       | Fred              | Flintstone       | Boston      |
+| Nick           | Wilde         | Judy              | Hopps            | Zootopia    |
+| Hugh           | Grant         | Homer             | Simpson          | Springfield |
++----------------+---------------+-------------------+------------------+-------------+
+5 rows in set (0.00 sec)
+
+--------------
+SELECT (SELECT SUM(quantity) FROM purchases WHERE prodID = '78') AS "Total Knee Pads Purchased", (SELECT quantityonhand FROM product WHERE prodID = '78') AS "In Stock"
+--------------
+
++---------------------------+----------+
+| Total Knee Pads Purchased | In Stock |
++---------------------------+----------+
+|                         7 |       70 |
++---------------------------+----------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT product.prodID, product.description, COUNT(DISTINCT purchases.cusID) AS numberOfCustomers FROM product
+JOIN purchases ON product.prodID = purchases.prodID GROUP BY product.prodID, product.description HAVING COUNT(DISTINCT purchases.cusID) >= 2
+--------------
+
++--------+-------------+-------------------+
+| prodID | description | numberOfCustomers |
++--------+-------------+-------------------+
+| 12     | Socks       |                 2 |
+| 66     | Elbow pads  |                 4 |
+| 78     | Knee Pads   |                 2 |
+| 99     | Helmet      |                 2 |
++--------+-------------+-------------------+
+4 rows in set (0.00 sec)
+
+--------------
+SELECT agent.firstname, agent.lastname, CONCAT('$', FORMAT(SUM(product.cost * purchases.quantity) * agent.commission / 100, 2)) AS `Highest Commission Payment`
+FROM agent JOIN customer ON agent.agentID = customer.agentID JOIN purchases ON customer.cusID = purchases.cusID JOIN product ON purchases.prodID = product.prodID
+GROUP BY agent.agentID, agent.firstname, agent.lastname ORDER BY SUM(product.cost * purchases.quantity * agent.commission / 100) DESC LIMIT 1
+--------------
+
++-----------+----------+----------------------------+
+| firstname | lastname | Highest Commission Payment |
++-----------+----------+----------------------------+
+| Rosie     | ODonnell | $287.00                    |
++-----------+----------+----------------------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT customer.firstname, customer.lastname FROM customer JOIN purchases ON customer.cusID = purchases.cusID
+GROUP BY customer.cusID, customer.firstname, customer.lastname ORDER BY customer.lastname ASC
+--------------
+
++-----------+------------+
+| firstname | lastname   |
++-----------+------------+
+| Sideshow  | Bob        |
+| Fred      | Flintstone |
+| Peter     | Griffens   |
+| Judy      | Hopps      |
+| Homer     | Simpson    |
++-----------+------------+
+5 rows in set (0.00 sec)
+
+--------------
+CREATE VIEW viewCustomerPurchases AS SELECT customer.firstname, customer.lastname, product.description, purchases.quantity, product.cost, (purchases.quantity * product.cost) AS totalCcost
+FROM customer JOIN purchases ON customer.cusID = purchases.cusID JOIN product ON purchases.prodID = product.prodID
+--------------
+
+Query OK, 0 rows affected (0.01 sec)
+
+--------------
+SELECT * FROM viewCustomerPurchases
+--------------
+
++-----------+------------+-------------+----------+-------+------------+
+| firstname | lastname   | description | quantity | cost  | totalCcost |
++-----------+------------+-------------+----------+-------+------------+
+| Peter     | Griffens   | Elbow pads  |       19 | 14.25 |     270.75 |
+| Fred      | Flintstone | Elbow pads  |        2 | 14.25 |      28.50 |
+| Fred      | Flintstone | Knee Pads   |        2 | 12.15 |      24.30 |
+| Judy      | Hopps      | RAcket      |       10 | 10.00 |     100.00 |
+| Homer     | Simpson    | Socks       |       14 |  2.00 |      28.00 |
+| Homer     | Simpson    | Elbow pads  |       10 | 14.25 |     142.50 |
+| Homer     | Simpson    | Helmet      |       20 | 29.00 |     580.00 |
+| Sideshow  | Bob        | Socks       |        5 |  2.00 |      10.00 |
+| Sideshow  | Bob        | Elbow pads  |        5 | 14.25 |      71.25 |
+| Sideshow  | Bob        | Knee Pads   |        5 | 12.15 |      60.75 |
+| Sideshow  | Bob        | Helmet      |        5 | 29.00 |     145.00 |
++-----------+------------+-------------+----------+-------+------------+
+11 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM viewCustomerPurchases WHERE totalCost > 100
+--------------
+
+ERROR 1054 (42S22) at line 117: Unknown column 'totalCost' in 'where clause'
+--------------
+SELECT * FROM product
+--------------
+
++--------+----------------------+--------+----------------+
+| prodID | description          | cost   | quantityonhand |
++--------+----------------------+--------+----------------+
+| 11     | Bike                 | 150.00 |            200 |
+| 12     | Socks                |   2.00 |            100 |
+| 20     | RAcket               |  10.00 |             50 |
+| 44     | Kids pads for wrists |   9.99 |            100 |
+| 51     | Hockey Stick         |  22.00 |            100 |
+| 66     | Elbow pads           |  14.25 |            120 |
+| 78     | Knee Pads            |  12.15 |             70 |
+| 88     | Roller Blades        |  75.00 |             89 |
+| 99     | Helmet               |  29.00 |             30 |
++--------+----------------------+--------+----------------+
+9 rows in set (0.00 sec)
+
+--------------
+DELETE FROM product WHERE prodID = '44'
+--------------
+
+Query OK, 1 row affected (0.01 sec)
+
+--------------
+SELECT * FROM product
+--------------
+
++--------+---------------+--------+----------------+
+| prodID | description   | cost   | quantityonhand |
++--------+---------------+--------+----------------+
+| 11     | Bike          | 150.00 |            200 |
+| 12     | Socks         |   2.00 |            100 |
+| 20     | RAcket        |  10.00 |             50 |
+| 51     | Hockey Stick  |  22.00 |            100 |
+| 66     | Elbow pads    |  14.25 |            120 |
+| 78     | Knee Pads     |  12.15 |             70 |
+| 88     | Roller Blades |  75.00 |             89 |
+| 99     | Helmet        |  29.00 |             30 |
++--------+---------------+--------+----------------+
+8 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM agent
+--------------
+
++---------+-----------+-----------+-------------+------------+
+| agentID | firstname | lastname  | city        | commission |
++---------+-----------+-----------+-------------+------------+
+| 11      | Regis     | Philbin   | Boston      |         33 |
+| 12      | Rosie     | Cox       | Ottawa      |         50 |
+| 19      | Laura     | Reid      | Londons     |         20 |
+| 20      | Nick      | Wilde     | Zootopia    |         10 |
+| 22      | Courtney  | Cox       | Springfield |         25 |
+| 33      | David     | Letterman | Bedrock     |        100 |
+| 66      | Rosie     | ODonnell  | New York    |        100 |
+| 99      | Hugh      | Grant     | Springfield |         16 |
++---------+-----------+-----------+-------------+------------+
+8 rows in set (0.00 sec)
+
+--------------
+DELETE FROM agent WHERE city = 'Ottawa'
+--------------
+
+Query OK, 1 row affected (0.01 sec)
+
+--------------
+SELECT * FROM agent
+--------------
+
++---------+-----------+-----------+-------------+------------+
+| agentID | firstname | lastname  | city        | commission |
++---------+-----------+-----------+-------------+------------+
+| 11      | Regis     | Philbin   | Boston      |         33 |
+| 19      | Laura     | Reid      | Londons     |         20 |
+| 20      | Nick      | Wilde     | Zootopia    |         10 |
+| 22      | Courtney  | Cox       | Springfield |         25 |
+| 33      | David     | Letterman | Bedrock     |        100 |
+| 66      | Rosie     | ODonnell  | New York    |        100 |
+| 99      | Hugh      | Grant     | Springfield |         16 |
++---------+-----------+-----------+-------------+------------+
+7 rows in set (0.00 sec)
+
+--------------
+DELETE FROM agent WHERE city = 'Bedrock'
+--------------
+
+ERROR 1451 (23000) at line 138: Cannot delete or update a parent row: a foreign key constraint fails (`assign2db`.`customer`, CONSTRAINT `customer_ibfk_1` FOREIGN KEY (`agentID`) REFERENCES `agent` (`agentID`) ON DELETE RESTRICT)
+Bye
