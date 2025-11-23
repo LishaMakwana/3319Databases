@@ -1,0 +1,147 @@
+/* Programmer Name: 82 */
+/* style.css Purpose: a style sheet used for visuals on all other php files */
+body {
+  background-color: #ffd6e7;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  color: #330022;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1 { color: #b30059; margin-bottom: 8px; }
+
+.mainmenu-wrapper {
+  text-align: center;
+  margin-top: 60px;
+}
+
+/* This centers the menu buttons column */
+.mainmenu-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 350px;
+  margin: 0 auto;         
+  align-items: center;    
+  gap: 18px;             
+}
+
+/* menu button style */
+.menu-button {
+  background-color: white;
+  border: 2px solid #b30059;
+  color: #b30059;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.15s;
+  display: inline-block;
+  width: 100%;
+  max-width: 350px;
+}
+
+/* MAIN MENU hover = light purple */
+.mainmenu-button:hover {
+  background-color: #e6ccff;
+  color: #4b0066;
+}
+
+a.smalllink { color: #660033; text-decoration: none; margin-right: 10px; }
+
+table { border-collapse: collapse; width: 100%; margin: 12px 0; background: white; }
+table th, table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+table th { background-color: #ffe6f2; }
+
+.error { background:#ffdede; padding:10px; border:1px solid #f99; margin:10px 0; }
+.success { background:#e6ffe6; padding:10px; border:1px solid #9f9; margin:10px 0; }
+
+.form-row { margin:8px 0; }
+label { display:block; margin-bottom:4px; color:#660033; }
+input[type="text"], input[type="number"], select { padding:6px; width: 320px; max-width:100%; border-radius:4px; border:1px solid #ccc; }
+
+button.btn { padding:8px 12px; background:#b30059; color:white; border:none; border-radius:4px; cursor:pointer; }
+button.btn:hover { opacity:0.9; }
+
+/*This is for back to main menu button*/
+.menu-button-yellow {
+  background-color: #ffeb3b;   
+  border: 2px solid #bfa500;
+  color: #5a4f00;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.menu-button-yellow:hover {
+  background-color: #ffe81a;
+}
+
+/* style the sort/order from listproducts.php */
+.sort-form {
+  display: flex;
+  align-items: center;
+  gap: 16px; 
+  margin: 12px 0;
+}
+
+.sort-form label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px; 
+  margin-bottom: 0;
+}
+
+.sort-form button {
+  margin-left: auto;
+}
+
+/*This is styling for insertpurchase.php */
+.container form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px; 
+  margin-top: 20px;
+}
+
+.form-row {
+  width: 100%;
+  max-width: 400px; 
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row label {
+  font-size: 18px;     
+  font-weight: bold;
+  color: #660033;
+  padding: 6px 0;     
+}
+
+.form-row select,
+.form-row input[type="number"] {
+  padding: 8px 10px;
+  font-size: 16px;
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button.btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-size: 16px;
+}
